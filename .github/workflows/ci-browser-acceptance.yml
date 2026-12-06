@@ -55,6 +55,10 @@ jobs:
           fi
           # A fetch occasionally stalls on GitHub's side; a normal one takes
           # about a minute. Bound each attempt and try again a few times.
+          production_refspec=()
+          if git ls-remote --exit-code --heads origin production >/dev/null 2>&1; then
+            production_refspec=( '+refs/heads/production:refs/remotes/origin/production' )
+          fi
           # Browser CI only needs branch history and the selected ref; avoid
           # fetching every repository tag during the unshallow operation.
           fetched=false
@@ -65,7 +69,7 @@ jobs:
             fi
             if timeout --kill-after=10s 120s git fetch --quiet --no-tags --prune --no-recurse-submodules "${fetch_args[@]}" origin \
               '+refs/heads/main:refs/remotes/origin/main' \
-              '+refs/heads/production:refs/remotes/origin/production' \
+              "${production_refspec[@]}" \
               "$selected_fetch" >/dev/null 2>&1; then
               fetched=true
               break

@@ -120,6 +120,10 @@ jobs:
           fi
           # A fetch occasionally stalls on GitHub's side; a normal one takes
           # about a minute. Bound each attempt and try again a few times.
+          production_refspec=()
+          if git ls-remote --exit-code --heads origin production >/dev/null 2>&1; then
+            production_refspec=( '+refs/heads/production:refs/remotes/origin/production' )
+          fi
           # CI only needs branch history and the selected ref. Fetching every
           # repository tag makes an unshallow fetch unnecessarily large and
           # can turn a transient GitHub delay into a failed check.
@@ -131,7 +135,7 @@ jobs:
             fi
             if timeout --kill-after=10s 120s git fetch --quiet --no-tags --prune --no-recurse-submodules "${fetch_args[@]}" origin \
               '+refs/heads/main:refs/remotes/origin/main' \
-              '+refs/heads/production:refs/remotes/origin/production' \
+              "${production_refspec[@]}" \
               "$selected_fetch" >/dev/null 2>&1; then
               fetched=true
               break
@@ -369,6 +373,10 @@ jobs:
           fi
           # A fetch occasionally stalls on GitHub's side; a normal one takes
           # about a minute. Bound each attempt and try again a few times.
+          production_refspec=()
+          if git ls-remote --exit-code --heads origin production >/dev/null 2>&1; then
+            production_refspec=( '+refs/heads/production:refs/remotes/origin/production' )
+          fi
           fetched=false
           for attempt in 1 2 3; do
             fetch_args=()
@@ -377,7 +385,7 @@ jobs:
             fi
             if timeout --kill-after=10s 120s git fetch --quiet --no-tags --prune --no-recurse-submodules "${fetch_args[@]}" origin \
               '+refs/heads/main:refs/remotes/origin/main' \
-              '+refs/heads/production:refs/remotes/origin/production' \
+              "${production_refspec[@]}" \
               "$selected_fetch" >/dev/null 2>&1; then
               fetched=true
               break
@@ -596,6 +604,10 @@ jobs:
           fi
           # A fetch occasionally stalls on GitHub's side; a normal one takes
           # about a minute. Bound each attempt and try again a few times.
+          production_refspec=()
+          if git ls-remote --exit-code --heads origin production >/dev/null 2>&1; then
+            production_refspec=( '+refs/heads/production:refs/remotes/origin/production' )
+          fi
           fetched=false
           for attempt in 1 2 3; do
             fetch_args=()
@@ -604,7 +616,7 @@ jobs:
             fi
             if timeout --kill-after=10s 120s git fetch --quiet --no-tags --prune --no-recurse-submodules "${fetch_args[@]}" origin \
               '+refs/heads/main:refs/remotes/origin/main' \
-              '+refs/heads/production:refs/remotes/origin/production' \
+              "${production_refspec[@]}" \
               "$selected_fetch" >/dev/null 2>&1; then
               fetched=true
               break
@@ -817,6 +829,10 @@ jobs:
           fi
           # A fetch occasionally stalls on GitHub's side; a normal one takes
           # about a minute. Bound each attempt and try again a few times.
+          production_refspec=()
+          if git ls-remote --exit-code --heads origin production >/dev/null 2>&1; then
+            production_refspec=( '+refs/heads/production:refs/remotes/origin/production' )
+          fi
           fetched=false
           for attempt in 1 2 3; do
             fetch_args=()
@@ -825,7 +841,7 @@ jobs:
             fi
             if timeout --kill-after=10s 120s git fetch --quiet --no-tags --prune --no-recurse-submodules "${fetch_args[@]}" origin \
               '+refs/heads/main:refs/remotes/origin/main' \
-              '+refs/heads/production:refs/remotes/origin/production' \
+              "${production_refspec[@]}" \
               "$selected_fetch" >/dev/null 2>&1; then
               fetched=true
               break
@@ -1002,6 +1018,10 @@ jobs:
           fi
           # A fetch occasionally stalls on GitHub's side; a normal one takes
           # about a minute. Bound each attempt and try again a few times.
+          production_refspec=()
+          if git ls-remote --exit-code --heads origin production >/dev/null 2>&1; then
+            production_refspec=( '+refs/heads/production:refs/remotes/origin/production' )
+          fi
           fetched=false
           for attempt in 1 2 3; do
             fetch_args=()
@@ -1010,7 +1030,7 @@ jobs:
             fi
             if timeout --kill-after=10s 120s git fetch --quiet --no-tags --prune --no-recurse-submodules "${fetch_args[@]}" origin \
               '+refs/heads/main:refs/remotes/origin/main' \
-              '+refs/heads/production:refs/remotes/origin/production' \
+              "${production_refspec[@]}" \
               "$selected_fetch" >/dev/null 2>&1; then
               fetched=true
               break
@@ -1127,6 +1147,10 @@ jobs:
           fi
           # A fetch occasionally stalls on GitHub's side; a normal one takes
           # about a minute. Bound each attempt and try again a few times.
+          production_refspec=()
+          if git ls-remote --exit-code --heads origin production >/dev/null 2>&1; then
+            production_refspec=( '+refs/heads/production:refs/remotes/origin/production' )
+          fi
           fetched=false
           for attempt in 1 2 3; do
             fetch_args=()
@@ -1135,7 +1159,7 @@ jobs:
             fi
             if timeout --kill-after=10s 120s git fetch --quiet --no-tags --prune --no-recurse-submodules "${fetch_args[@]}" origin \
               '+refs/heads/main:refs/remotes/origin/main' \
-              '+refs/heads/production:refs/remotes/origin/production' \
+              "${production_refspec[@]}" \
               "$selected_fetch" >/dev/null 2>&1; then
               fetched=true
               break
